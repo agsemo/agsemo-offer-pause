@@ -43,6 +43,7 @@ function invalidate() {
   resultMessages = [];
   error = "";
   document.querySelector(".result-card")?.remove();
+  document.querySelector("#cancel")?.remove();
   const status = document.querySelector(".status");
   if (status) status.textContent = "";
   document
@@ -61,7 +62,7 @@ function render(): void {
  <section class="panel"><div class="panel-heading"><div><p class="eyebrow">Your conversation</p><h2>Paste only the relevant text</h2></div><button id="clear" class="quiet-button">Clear</button></div><p class="notice">Leave out account details, document numbers, passwords, and attachments. Private checks use only the model on this device.</p>
  <div class="message-list">${messages.map((m, i) => `<article class="message-card"><label for="m-${m.id}">Message ${i + 1}</label><select data-role="${m.id}" aria-label="Who wrote message ${i + 1}"><option value="them" ${m.role === "them" ? "selected" : ""}>Them</option><option value="me" ${m.role === "me" ? "selected" : ""}>Me</option></select><textarea id="m-${m.id}" data-message="${m.id}" rows="3" placeholder="Paste a message…">${esc(m.text)}</textarea>${messages.length > 1 ? `<button data-remove="${m.id}" class="quiet-button">Remove</button>` : ""}</article>`).join("")}</div>
  <div class="editor-footer"><span class="counter ${over ? "error-text" : ""}">${count.toLocaleString()} / 4,000 characters</span><button id="add" class="quiet-button" ${messages.length === 4 ? "disabled" : ""}>＋ Add message</button></div><div class="actions"><button id="check" class="primary-button" ${busy || over ? "disabled" : ""}>Check privately</button><a class="example-link" href="#sample-select">Try a sample</a>${busy ? '<button id="cancel" class="quiet-button">Cancel</button>' : ""}</div>
- <p class="status" role="status" aria-live="polite">${busy ? "Preparing analysis…" : esc(error)}</p><details class="manual"><summary>Manual checklist</summary><ul><li>Pause before paying money upfront.</li><li>Ask for a browser workspace before running supplied software.</li><li>Confirm document requests through a company contact you find independently.</li><li>Ask what “verification” involves when the request is unclear.</li></ul></details></section>
+ <p class="status" role="status" aria-live="polite">${busy ? "Preparing analysis…" : esc(error)}</p><details class="manual"><summary>Manual checklist</summary><ul><li>Pause before paying money upfront.</li><li>Ask for a browser workspace before running supplied software.</li><li>Confirm document requests through a company contact you find independently.</li><li>Ask what “verification” involves when the request is unclear.</li></ul></details></section>${result && resultKind === "private" ? resultView() : ""}
  <section class="panel sample-panel"><p class="eyebrow">Public example</p><h2>Try a sample conversation</h2><label for="sample-select">Choose an example</label><select id="sample-select"><option value="">Select a sample</option>${samples.map((s) => `<option value="${esc(s.id)}" ${sampleId === s.id ? "selected" : ""}>${esc(s.title)}</option>`).join("")}</select>${
    sampleId
      ? `<div class="preview"><span>Exact text to be analyzed</span>${samples
@@ -74,8 +75,8 @@ function render(): void {
            "",
          )}</div><label class="consent"><input id="sample-consent" type="checkbox" ${sampleConsent ? "checked" : ""}/> I allow this public example to be processed. It may use the cloud if on-device analysis is unavailable.</label><button id="sample-run" class="secondary-button" ${!sampleConsent || busy ? "disabled" : ""}>Analyze this example</button>`
      : ""
- }</section>
- <section class="panel retell-panel"><p class="eyebrow">No local model?</p><h2>Write a fresh retelling</h2><p>This is separate from your original messages. Don’t include names, contact details, or document numbers.</p><label for="retelling">Your retelling</label><textarea id="retelling" rows="3" placeholder="Write a new summary…">${esc(approvedText)}</textarea><span class="counter">${approvedText.length} / 4,000 characters</span>${approvedText ? `<div class="preview"><span>Exact text to be analyzed</span><p>${esc(approvedText)}</p></div><label class="consent"><input id="retell-consent" type="checkbox" ${approvedConsent ? "checked" : ""}/> I allow this exact text to be processed in the cloud.</label><button id="retell-run" class="secondary-button" ${!approvedConsent || busy || approvedText.length > 4000 ? "disabled" : ""}>Analyze approved retelling</button>` : ""}</section>${result ? resultView() : ""}<footer class="footer">OfferPause examines the request you provide. It does not verify employers or determine whether a job is safe.</footer></main>`;
+ }</section>${result && resultKind === "sample" ? resultView() : ""}
+ <section class="panel retell-panel"><p class="eyebrow">No local model?</p><h2>Write a fresh retelling</h2><p>This is separate from your original messages. Don’t include names, contact details, or document numbers.</p><label for="retelling">Your retelling</label><textarea id="retelling" rows="3" placeholder="Write a new summary…">${esc(approvedText)}</textarea><span class="counter">${approvedText.length} / 4,000 characters</span>${approvedText ? `<div class="preview"><span>Exact text to be analyzed</span><p>${esc(approvedText)}</p></div><label class="consent"><input id="retell-consent" type="checkbox" ${approvedConsent ? "checked" : ""}/> I allow this exact text to be processed in the cloud.</label><button id="retell-run" class="secondary-button" ${!approvedConsent || busy || approvedText.length > 4000 ? "disabled" : ""}>Analyze approved retelling</button>` : ""}</section>${result && resultKind === "retelling" ? resultView() : ""}<footer class="footer">OfferPause examines the request you provide. It does not verify employers or determine whether a job is safe.</footer></main>`;
   bind();
 }
 function resultView(): string {
@@ -86,7 +87,7 @@ function resultView(): string {
   if (data.scope === "unsupported_language")
     body =
       "<h2>This check supports English text</h2><p>No conclusion was drawn.</p>";
-  else if (data.scope === "unclear")
+  else if (data.scope === "unclear" && !data.findings.length)
     body =
       "<h2>What exactly are they asking you to do, and where?</h2><p>Some parts of the request remain unclear.</p>";
   else if (!data.findings.length)
@@ -102,7 +103,10 @@ function resultView(): string {
       return `<article class="finding"><h3>${esc(p.title)}</h3><div class="evidence">${esc(m.text.slice(0, at))}<mark>${esc(f.quote)}</mark><span>${esc(m.text.slice(at + f.quote.length))}</span></div><p>${esc(p.detail)}</p><h4>A possible next step</h4><p>${esc(p.next)}</p>${p.reply ? `<div class="reply"><p>${esc(p.reply)}</p><button class="copy-button" data-copy="${esc(p.reply)}">Copy reply</button></div>` : ""}<a href="${esc(p.source)}" target="_blank" rel="noreferrer">Learn more</a></article>`;
     })
     .join("");
-  if (findings) body += findings;
+  if (findings) {
+    body += findings;
+    if (data.scope === "unclear") body += "<p>Other details in the conversation remain unclear.</p>";
+  }
   return `<section class="result-card" aria-live="polite"><div class="panel-heading"><div><p class="eyebrow">${resultKind === "private" ? "Your message" : resultKind === "sample" ? "Public example" : "Your retelling"}</p><h2>What we found</h2></div><button id="dismiss" class="quiet-button">Not read correctly</button></div><div class="checked-text"><h3>Text checked</h3>${resultMessages.map((m) => `<p><b>${m.role === "them" ? "Them" : "Me"}:</b> ${esc(m.text)}</p>`).join("")}</div>${body}<p class="source-label">Model response: ${label} (${source})${resultKind === "retelling" ? " · Quote from your retelling" : ""}</p></section>`;
 }
 function bind(): void {
@@ -150,9 +154,7 @@ function bind(): void {
       messages.push({ id: crypto.randomUUID(), role: "them", text: "" });
     invalidate();
     render();
-    document
-      .querySelector<HTMLTextAreaElement>("[data-message]:last-of-type")
-      ?.focus();
+    document.querySelectorAll<HTMLTextAreaElement>("[data-message]").item(messages.length - 1)?.focus();
   });
   document.querySelectorAll<HTMLButtonElement>("[data-remove]").forEach((el) =>
     el.addEventListener("click", () => {

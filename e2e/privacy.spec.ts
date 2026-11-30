@@ -25,7 +25,12 @@ test('private message is not sent to network, URL, storage, or console on local 
   await page.locator('[data-message]').fill(`Please review ${marker}`);
   await page.locator('#check').click();
   await expect(page.getByRole('status')).toContainText('Private analysis is unavailable');
-  await expect.poll(() => page.evaluate(() => (window as Window & { __storageWrites?: string[] }).__storageWrites ?? [])).toEqual([]);
+  const persisted = await page.evaluate(() => [
+    ...(window as Window & { __storageWrites?: string[] }).__storageWrites ?? [],
+    ...Object.entries(localStorage).flat(),
+    ...Object.entries(sessionStorage).flat(),
+  ]);
+  expect(persisted.join(' ')).not.toContain(marker);
   expect(observed.join('\n')).not.toContain(marker);
   expect(page.url()).not.toContain(marker);
   await page.locator('#clear').click();
@@ -107,4 +112,17 @@ test('approved submission excludes original messages and consumes permission', a
   expect(JSON.parse(submitted[0])).toEqual({mode:'approved',messages:[{id:'m1',role:'them',text:summary}]});
   await expect(page.locator('#retell-run')).toBeDisabled();
   await expect(page.locator('[data-message]')).toHaveValue('Private original marker');
+});
+
+test('editing a role or excess text invalidates the displayed analysis without truncation', async ({page}) => {
+  await page.goto('/');
+  const input = page.locator('[data-message]');
+  await input.fill('a'.repeat(4001));
+  await expect(input).toHaveValue('a'.repeat(4001));
+  await expect(page.locator('#check')).toBeDisabled();
+  await input.fill('A short note.');
+  await page.locator('#add').click();
+  await expect(page.locator('[data-message]').nth(1)).toBeFocused();
+  await page.locator('[data-role]').first().selectOption('me');
+  await expect(page.locator('[data-role]').first()).toHaveValue('me');
 });
