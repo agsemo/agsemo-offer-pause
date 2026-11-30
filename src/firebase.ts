@@ -105,6 +105,10 @@ export async function runModel(
     throw new Error("Invalid conversation length.");
   }
   checkEnglish(validMessages);
+  // Firebase 12.19 routes through the cloud if it cannot construct a Chrome adapter.
+  if (mode === "private" && !Reflect.get(globalThis, "LanguageModel")) {
+    throw new Error("On-device inference is unavailable.");
+  }
   const ai = configuration();
   const englishText = [{ type: "text" as const, languages: ["en"] }];
   const timeout = AbortSignal.timeout(180_000);

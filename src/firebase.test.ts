@@ -22,13 +22,17 @@ const response = (source: string, text = '{"scope":"understood","findings":[]}')
 beforeEach(() => {
   vi.resetModules();
   vi.resetAllMocks();
+  vi.stubGlobal('LanguageModel', {});
   for (const key of ['VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_APP_ID', 'VITE_FIREBASE_PROJECT_ID', 'VITE_RECAPTCHA_ENTERPRISE_SITE_KEY']) {
     vi.stubEnv(key, 'test');
   }
   sdk.model.mockReturnValue({ initializeDeviceModel: sdk.init, generateContent: sdk.generate });
   sdk.init.mockResolvedValue(undefined);
 });
-afterEach(() => vi.unstubAllEnvs());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+});
 
 describe('private inference', () => {
   it.each(['unavailable', 'timeout', 'app-check', 'malformed', 'blocked', 'unexpected-source'])('fails closed after %s', async fault => {

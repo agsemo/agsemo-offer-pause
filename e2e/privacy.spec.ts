@@ -1,5 +1,9 @@
 import { expect, test } from '@playwright/test';
 
+test.beforeEach(async ({context}) => {
+  await context.route(/^https:/, route => route.abort());
+});
+
 const onDeviceFinding = JSON.stringify({
   result: { scope: 'understood', findings: [{ messageId: 'm1', action: 'ID_IN_CHAT', quote: 'send a photo of your passport' }] },
   source: 'ON_DEVICE',
