@@ -1,4 +1,5 @@
 import "./style.css";
+import { UnsupportedLanguage } from "./language";
 import type { Analysis, Message, Finding } from "./domain";
 import { analyzePrivate } from "./local-analysis";
 import {
@@ -275,10 +276,10 @@ async function run(kind: "private" | "sample" | "retelling"): Promise<void> {
           ? await analyzeSample(sampleId, options)
           : await analyzeApproved(snapshot!, options);
     if (token === generation) result = answer;
-  } catch {
+  } catch (cause) {
     if (token === generation)
       error =
-        kind === "private"
+        cause instanceof UnsupportedLanguage ? cause.message : kind === "private"
           ? "Private analysis is unavailable. Your message was not sent to the cloud. Try the manual checklist."
           : "Analysis could not be completed. No conclusion was drawn.";
   } finally {

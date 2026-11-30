@@ -12,6 +12,7 @@ import {
   Schema,
 } from "firebase/ai";
 import { z } from "zod";
+import { checkEnglish } from "./language";
 import type { AnalysisOptions, Message } from "./domain";
 import { validateEvidence } from "./validate-evidence";
 
@@ -103,6 +104,7 @@ export async function runModel(
   ) {
     throw new Error("Invalid conversation length.");
   }
+  checkEnglish(validMessages);
   const ai = configuration();
   const englishText = [{ type: "text" as const, languages: ["en"] }];
   const timeout = AbortSignal.timeout(180_000);

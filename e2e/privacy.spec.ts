@@ -155,3 +155,11 @@ test('four-message editor, grounded guidance, clipboard and local dismissal work
   await expect(page.locator('.result-card')).toHaveCount(0);
   await expect(page.locator('[data-message]').first()).toHaveValue(message);
 });
+
+test('mixed-language requests are declined before inference', async ({page}) => {
+  await page.goto('/');
+  await page.locator('[data-message]').fill('To prepare for the interview, instale el programa en su ordenador personal.');
+  await page.locator('#check').click();
+  await expect(page.getByRole('status')).toContainText('supports English');
+  await expect(page.locator('.result-card')).toHaveCount(0);
+});
