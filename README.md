@@ -1,5 +1,7 @@
 # OfferPause
 
+[Open OfferPause](https://offerpause.web.app/) · [Watch the 45-second demo](https://www.youtube.com/watch?v=_F4B3VqHZ1w)
+
 Before you pay a courier, install an interview exercise or share an ID, check what the message actually asks you to do. Paste up to four short English messages and mark each speaker. A finding highlights a quote, explains the requested action and suggests a way to continue the hiring process. OfferPause does not verify employers or inspect software.
 
 **Check privately** uses Firebase AI Logic with on-device inference only. If the device cannot complete the request, use the manual checklist. **Public examples** and **your retelling** can use cloud inference after you review the exact text and allow processing. Original messages are never prefilled into the retelling. Each successful response shows the source reported by the SDK. Clear removes the editor and results. The application stores no conversation history.
