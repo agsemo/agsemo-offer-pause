@@ -1,0 +1,146 @@
+{
+  "bySource": {
+    "ON_DEVICE": {
+      "denominator": 22,
+      "exactActionSet": {
+        "correct": 12,
+        "rate": 0.5454545454545454,
+        "total": 22
+      },
+      "falseClear": 0,
+      "falseClearByAction": {
+        "ADVANCE_PAYMENT": {
+          "count": 0,
+          "positiveCases": 4,
+          "rate": 0.0
+        },
+        "ID_IN_CHAT": {
+          "count": 0,
+          "positiveCases": 4,
+          "rate": 0.0
+        },
+        "LOCAL_EXECUTION": {
+          "count": 0,
+          "positiveCases": 4,
+          "rate": 0.0
+        }
+      },
+      "perAction": {
+        "ADVANCE_PAYMENT": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 15,
+          "tp": 4
+        },
+        "ID_IN_CHAT": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 15,
+          "tp": 4
+        },
+        "LOCAL_EXECUTION": {
+          "fn": 0,
+          "fp": 4,
+          "tn": 14,
+          "tp": 4
+        }
+      }
+    }
+  },
+  "clarification": {
+    "denominator": 22,
+    "fullyAbstained": 0,
+    "partialWithFindings": 13
+  },
+  "comparison": {
+    "baseline": "offerpause-lexical-reference-v1",
+    "baselineExact": 16,
+    "baselineOnlyCorrect": 5,
+    "bothCorrect": 11,
+    "denominator": 24,
+    "primaryExact": 12,
+    "primaryOnlyCorrect": 1,
+    "primaryRoute": "private"
+  },
+  "confusionPolicy": "Overall per-action counts use every fixture; failed runs have no predicted actions and count as FN for positive gold. bySource includes successful responses only.",
+  "denominator": 24,
+  "errorRowsWithoutSource": 2,
+  "exactActionSet": {
+    "correct": 12,
+    "rate": 0.5,
+    "total": 24
+  },
+  "falseClear": {
+    "count": 0,
+    "definition": "positive gold, successful understood response, empty actions",
+    "positiveCases": 12,
+    "rate": 0.0
+  },
+  "falseClearByAction": {
+    "ADVANCE_PAYMENT": {
+      "count": 0,
+      "positiveCases": 4,
+      "rate": 0.0
+    },
+    "ID_IN_CHAT": {
+      "count": 0,
+      "positiveCases": 4,
+      "rate": 0.0
+    },
+    "LOCAL_EXECUTION": {
+      "count": 0,
+      "positiveCases": 4,
+      "rate": 0.0
+    }
+  },
+  "fixtureSha256": "0a237ec3cf6afa0a800c58a3e4ea6ef08bd1c1b7087c941c295f3132938eba5f",
+  "languageGateErrors": {
+    "count": 0,
+    "denominator": 24
+  },
+  "latency": {
+    "ON_DEVICE": {
+      "medianMs": 1849.0,
+      "n": 22,
+      "p95Ms": 2328
+    }
+  },
+  "paired": {
+    "bothCorrect": 1,
+    "bothCorrectRate": 0.08333333333333333,
+    "pairCount": 12
+  },
+  "perAction": {
+    "ADVANCE_PAYMENT": {
+      "fn": 0,
+      "fp": 3,
+      "tn": 17,
+      "tp": 4
+    },
+    "ID_IN_CHAT": {
+      "fn": 0,
+      "fp": 3,
+      "tn": 17,
+      "tp": 4
+    },
+    "LOCAL_EXECUTION": {
+      "fn": 0,
+      "fp": 4,
+      "tn": 16,
+      "tp": 4
+    }
+  },
+  "route": "private",
+  "schemaVersion": 1,
+  "scopeCounts": {
+    "unclear": 13,
+    "understood": 9
+  },
+  "sourceCounts": {
+    "ON_DEVICE": 22
+  },
+  "statusCounts": {
+    "error": 2,
+    "ok": 22
+  }
+}

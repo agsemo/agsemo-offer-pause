@@ -34,3 +34,5 @@ MIT licensed. See LICENSE.
 ### Measured behavior
 
 On November 30, 2026, Chrome 158 on Linux completed 24 synthetic hiring conversations through the private Firebase AI Logic path. Every accepted response reported ON_DEVICE with external page requests blocked. In this v3Nano development run the extracted action sets matched the reference in 20/24 cases and the displayed disposition in 18/24. A lexical baseline matched the action sets in 19/24. The model missed two requests to pay and one request for an ID, and flagged one extra local-execution request. These are development results on one computer. No independent holdout or user study has been completed.
+
+The post-release [benchmark runner](benchmark/README.md) evaluates the same application revision on new inputs. The [pilot report](benchmark/results/README.md) covers authored contrast pairs, two external negative-control samples and native-model negation diagnostics.

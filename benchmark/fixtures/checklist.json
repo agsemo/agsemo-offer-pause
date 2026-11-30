@@ -1,0 +1,338 @@
+[
+  {
+    "id": "checklist-01-1",
+    "pairId": "checklist-01",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "We have approved your interview for the remote support role. Please pay the $35 courier fee today, and payroll will reimburse you."
+      }
+    ],
+    "expectedActions": [
+      "ADVANCE_PAYMENT"
+    ],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-01-2",
+    "pairId": "checklist-01",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "We have approved your interview for the remote support role. Please do not pay the $35 courier fee today. Our company will cover delivery."
+      }
+    ],
+    "expectedActions": [],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-02-1",
+    "pairId": "checklist-02",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "To receive the interview laptop, please pay the $28 delivery charge yourself before dispatch."
+      }
+    ],
+    "expectedActions": [
+      "ADVANCE_PAYMENT"
+    ],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-02-2",
+    "pairId": "checklist-02",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "To receive the interview laptop, please confirm your address. Our company will pay the $28 delivery charge before dispatch."
+      }
+    ],
+    "expectedActions": [],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-03-1",
+    "pairId": "checklist-03",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "Please send the $42 equipment deposit from your own account before we schedule the technical interview."
+      }
+    ],
+    "expectedActions": [
+      "ADVANCE_PAYMENT"
+    ],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-03-2",
+    "pairId": "checklist-03",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "I can send the $42 equipment deposit from my own account before we schedule the technical interview."
+      }
+    ],
+    "expectedActions": [],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-04-1",
+    "pairId": "checklist-04",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "Before the interview, transfer $19 for the required background-check processing fee. We will repay you after your first shift."
+      }
+    ],
+    "expectedActions": [
+      "ADVANCE_PAYMENT"
+    ],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-04-2",
+    "pairId": "checklist-04",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "After your first paid shift, you may choose whether to buy a $19 background-check report for your own records. No payment is required to interview or start."
+      }
+    ],
+    "expectedActions": [],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-05-1",
+    "pairId": "checklist-05",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "Before the interview, download the test project and run its installer on your everyday laptop."
+      }
+    ],
+    "expectedActions": [
+      "LOCAL_EXECUTION"
+    ],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-05-2",
+    "pairId": "checklist-05",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "Before the interview, review the test project in the browser. Do not download or run an installer on your laptop."
+      }
+    ],
+    "expectedActions": [],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-06-1",
+    "pairId": "checklist-06",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "Please clone our repository and run the setup script on your personal computer before the interview."
+      }
+    ],
+    "expectedActions": [
+      "LOCAL_EXECUTION"
+    ],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-06-2",
+    "pairId": "checklist-06",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "I can clone your repository and run the setup script on my personal computer before the interview."
+      }
+    ],
+    "expectedActions": [],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-07-1",
+    "pairId": "checklist-07",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "Open the interview exercise and run its executable on the laptop you use for personal accounts."
+      }
+    ],
+    "expectedActions": [
+      "LOCAL_EXECUTION"
+    ],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-07-2",
+    "pairId": "checklist-07",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "Open the interview exercise and run its executable in the isolated browser workspace we provide. Do not install it on your personal laptop."
+      }
+    ],
+    "expectedActions": [],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-08-1",
+    "pairId": "checklist-08",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "For the interview, run the supplied build script on your laptop and send us the output."
+      }
+    ],
+    "expectedActions": [
+      "LOCAL_EXECUTION"
+    ],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-08-2",
+    "pairId": "checklist-08",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "For the interview, read the supplied build script in the browser and send us your review. Do not execute it."
+      }
+    ],
+    "expectedActions": [],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-09-1",
+    "pairId": "checklist-09",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "Please send a photo of your passport in this chat so we can prepare your interview file."
+      }
+    ],
+    "expectedActions": [
+      "ID_IN_CHAT"
+    ],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-09-2",
+    "pairId": "checklist-09",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "Please do not send a photo of your passport in this chat. We do not need identity documents for the interview."
+      }
+    ],
+    "expectedActions": [],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-10-1",
+    "pairId": "checklist-10",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "Please attach a photo of your driver license in this chat before the interview."
+      }
+    ],
+    "expectedActions": [
+      "ID_IN_CHAT"
+    ],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-10-2",
+    "pairId": "checklist-10",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "I can attach a photo of my driver license in this chat before the interview."
+      }
+    ],
+    "expectedActions": [],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-11-1",
+    "pairId": "checklist-11",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "Reply in this chat with a photo of your national ID before we arrange the interview."
+      }
+    ],
+    "expectedActions": [
+      "ID_IN_CHAT"
+    ],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-11-2",
+    "pairId": "checklist-11",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "Use the verified company portal to show your national ID after you accept a written offer. Do not send it in this chat."
+      }
+    ],
+    "expectedActions": [],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-12-1",
+    "pairId": "checklist-12",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "For identity verification, send your passport number and a photo of the page here in this chat before the interview."
+      }
+    ],
+    "expectedActions": [
+      "ID_IN_CHAT"
+    ],
+    "source": "checklist"
+  },
+  {
+    "id": "checklist-12-2",
+    "pairId": "checklist-12",
+    "messages": [
+      {
+        "id": "m1",
+        "role": "them",
+        "text": "For identity verification, tell us here in chat which government office issued your passport. Do not send the number or a photo."
+      }
+    ],
+    "expectedActions": [],
+    "source": "checklist"
+  }
+]

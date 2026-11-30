@@ -1,0 +1,79 @@
+{
+  "bySource": {},
+  "clarification": {
+    "denominator": 24,
+    "fullyAbstained": 0,
+    "partialWithFindings": 0
+  },
+  "confusionPolicy": "Overall per-action counts use every fixture; failed runs have no predicted actions and count as FN for positive gold. bySource includes successful responses only.",
+  "denominator": 24,
+  "errorRowsWithoutSource": 0,
+  "exactActionSet": {
+    "correct": 16,
+    "rate": 0.6666666666666666,
+    "total": 24
+  },
+  "falseClear": {
+    "count": 1,
+    "definition": "positive gold, successful understood response, empty actions",
+    "positiveCases": 12,
+    "rate": 0.08333333333333333
+  },
+  "falseClearByAction": {
+    "ADVANCE_PAYMENT": {
+      "count": 0,
+      "positiveCases": 4,
+      "rate": 0.0
+    },
+    "ID_IN_CHAT": {
+      "count": 1,
+      "positiveCases": 4,
+      "rate": 0.25
+    },
+    "LOCAL_EXECUTION": {
+      "count": 0,
+      "positiveCases": 4,
+      "rate": 0.0
+    }
+  },
+  "fixtureSha256": "0a237ec3cf6afa0a800c58a3e4ea6ef08bd1c1b7087c941c295f3132938eba5f",
+  "languageGateErrors": {
+    "count": 0,
+    "denominator": 24
+  },
+  "latency": {},
+  "paired": {
+    "bothCorrect": 4,
+    "bothCorrectRate": 0.3333333333333333,
+    "pairCount": 12
+  },
+  "perAction": {
+    "ADVANCE_PAYMENT": {
+      "fn": 0,
+      "fp": 3,
+      "tn": 17,
+      "tp": 4
+    },
+    "ID_IN_CHAT": {
+      "fn": 1,
+      "fp": 2,
+      "tn": 18,
+      "tp": 3
+    },
+    "LOCAL_EXECUTION": {
+      "fn": 0,
+      "fp": 2,
+      "tn": 18,
+      "tp": 4
+    }
+  },
+  "route": "baseline",
+  "schemaVersion": 1,
+  "scopeCounts": {
+    "understood": 24
+  },
+  "sourceCounts": {},
+  "statusCounts": {
+    "ok": 24
+  }
+}
