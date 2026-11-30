@@ -126,3 +126,32 @@ test('editing a role or excess text invalidates the displayed analysis without t
   await page.locator('[data-role]').first().selectOption('me');
   await expect(page.locator('[data-role]').first()).toHaveValue('me');
 });
+
+test('four-message editor, grounded guidance, clipboard and local dismissal work together', async ({page,context}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.route('**/src/local-analysis.ts*', route => route.fulfill({
+    contentType:'text/javascript',
+    body:`export async function analyzePrivate(messages) {
+      return {source:'ON_DEVICE',result:{scope:'understood',findings:[{
+        action:'LOCAL_EXECUTION',messageId:messages[0].id,quote:'run the project'
+      }]}};
+    }`,
+  }));
+  await page.goto('/');
+  const message = 'They wrote <b>run the project</b> before our call.';
+  await page.locator('[data-message]').fill(message);
+  for (let i=0;i<3;i++) await page.locator('#add').click();
+  await expect(page.locator('#add')).toBeDisabled();
+  await expect(page.locator('[data-message]')).toHaveCount(4);
+  await page.locator('[data-remove]').last().click();
+  await expect(page.locator('[data-message]')).toHaveCount(3);
+  await page.locator('#check').click();
+  await expect(page.locator('.evidence')).toHaveText(message);
+  await expect(page.locator('.evidence b')).toHaveCount(0);
+  await expect(page.locator('.result-card')).toBeFocused();
+  await page.getByRole('button',{name:'Copy reply'}).click();
+  expect(await page.evaluate(()=>navigator.clipboard.readText())).toContain('browser workspace');
+  await page.getByRole('button',{name:'Not read correctly'}).click();
+  await expect(page.locator('.result-card')).toHaveCount(0);
+  await expect(page.locator('[data-message]').first()).toHaveValue(message);
+});
