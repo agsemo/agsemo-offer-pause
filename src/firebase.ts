@@ -78,6 +78,11 @@ function configuration() {
   if (!apiKey || !appId || !projectId || !siteKey)
     throw new Error("Firebase is not configured.");
   const app = getApps()[0] ?? initializeApp({ apiKey, appId, projectId });
+  if (import.meta.env.DEV && import.meta.env.VITE_APP_CHECK_LOCAL_DEBUG === "true"
+      && ["localhost", "127.0.0.1"].includes(location.hostname)) {
+    // Firebase generates a per-browser token. Register it in the project's App Check console.
+    Object.assign(self, { FIREBASE_APPCHECK_DEBUG_TOKEN: true });
+  }
   initializeAppCheck(app, {
     provider: new ReCaptchaEnterpriseProvider(siteKey),
     isTokenAutoRefreshEnabled: true,

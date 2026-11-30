@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL Vite prints. The editor and checklist also work without Firebase configuration. Local inference needs a compatible desktop Chrome with the Prompt API and downloaded model. A first download may take several minutes. For local cloud development, use Firebase’s localhost App Check debug workflow. Test production attestation on the registered Hosting origin. [Firebase hybrid setup](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started) · [App Check setup](https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider)
+Open the URL Vite prints. The editor and checklist also work without Firebase configuration. Local inference needs a compatible desktop Chrome with the Prompt API and downloaded model. A first download may take several minutes. For local cloud development, set VITE_APP_CHECK_LOCAL_DEBUG=true in .env.local, restart Vite and register the browser-generated debug token in Firebase Console under App Check → Apps → Manage debug tokens. Treat the token as a secret. The debug path runs only in local development on loopback. Test production attestation on the registered Hosting origin. [Firebase hybrid setup](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started) · [App Check setup](https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider)
 
 ## Verify and deploy
 
