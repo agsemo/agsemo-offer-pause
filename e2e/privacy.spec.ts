@@ -167,3 +167,69 @@ test('mixed-language requests are declined before inference', async ({page}) => 
   await expect(page.getByRole('status')).toContainText('supports English');
   await expect(page.locator('.result-card')).toHaveCount(0);
 });
+
+test('empty result gives three concrete self-check questions without a safety promise', async ({page}) => {
+  await page.route('**/src/local-analysis.ts*', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: `export async function analyzePrivate() { return {source:'ON_DEVICE',result:{scope:'understood',findings:[]}}; }`,
+  }));
+  await page.goto('/');
+  await page.locator('[data-message]').fill('Thanks for the details.');
+  await page.locator('#check').click();
+  const result = page.locator('.result-card');
+  await expect(result).toContainText('Are they asking you to pay from your own money?');
+  await expect(result).toContainText('Do they want you to run software on your own device?');
+  await expect(result).toContainText('Are they asking you to send an ID in a chat?');
+  await expect(result).toContainText('The employer has not been verified.');
+  await expect(result).not.toContainText('safe');
+});
+
+test('editor and private check fit above the fold on laptop and phone', async ({page}, testInfo) => {
+  for (const viewport of [{width: 1366, height: 800}, {width: 390, height: 844}]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    const textarea = await page.locator('[data-message]').boundingBox();
+    const check = await page.locator('#check').boundingBox();
+    expect(textarea).not.toBeNull();
+    expect(check).not.toBeNull();
+    expect(textarea!.y + textarea!.height).toBeLessThanOrEqual(viewport.height);
+    expect(check!.y + check!.height).toBeLessThanOrEqual(viewport.height);
+    await page.screenshot({path: testInfo.outputPath(`offerpause-after-${viewport.width === 390 ? 'mobile' : 'desktop'}.png`)});
+  }
+});
+
+test('clear appears after text is entered and resets every editor input and consent', async ({page}) => {
+  await page.goto('/');
+  await expect(page.locator('#clear')).toBeHidden();
+  await page.locator('[data-message]').fill('A private message');
+  await expect(page.locator('#clear')).toBeVisible();
+  await page.locator('#retelling').fill('An approved retelling draft');
+  await page.locator('#retell-consent').check();
+  await page.locator('#sample-select').selectOption({index: 1});
+  await page.locator('#sample-consent').check();
+  await page.locator('#clear').click();
+  await expect(page.locator('[data-message]')).toHaveValue('');
+  await expect(page.locator('#retelling')).toHaveValue('');
+  await expect(page.locator('#retell-consent')).toHaveCount(0);
+  await expect(page.locator('#sample-select')).toHaveValue('');
+  await expect(page.locator('#sample-consent')).toHaveCount(0);
+  await expect(page.locator('#clear')).toBeHidden();
+});
+
+test('clear appears for new empty cards and role changes without disturbing typing focus', async ({page}) => {
+  await page.goto('/');
+  const editor = page.locator('[data-message]').first();
+  await editor.fill('First character reveals Clear');
+  await expect(page.locator('#clear')).toBeVisible();
+  await expect(editor).toBeFocused();
+  await page.locator('#clear').click();
+  await page.locator('#add').click();
+  await expect(page.locator('#clear')).toBeVisible();
+  await page.locator('#clear').click();
+  await page.locator('[data-role]').first().selectOption('me');
+  await expect(page.locator('#clear')).toBeVisible();
+  await page.locator('#clear').click();
+  await expect(page.locator('[data-role]').first()).toHaveValue('them');
+  await expect(page.locator('#clear')).toHaveCount(1);
+  await expect(page.locator('#clear')).toBeHidden();
+});

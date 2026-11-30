@@ -47,13 +47,13 @@ a:focus-visible {
 .app-shell {
   max-width: 900px;
   margin: auto;
-  padding: 30px 28px 64px;
+  padding: 22px 28px 64px;
 }
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 22px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
 }
 .wordmark {
@@ -72,7 +72,7 @@ a:focus-visible {
 }
 .hero {
   position: relative;
-  padding: 50px 0 34px;
+  padding: 24px 0 18px;
 }
 .eyebrow {
   margin: 0 0 11px;
@@ -86,22 +86,22 @@ a:focus-visible {
   max-width: 690px;
   margin: 0;
   font:
-    500 clamp(42px, 7vw, 68px) / 1.02 Georgia,
+    500 clamp(38px, 5vw, 54px) / 1.02 Georgia,
     "Times New Roman",
     serif;
   letter-spacing: -0.045em;
 }
 .hero > p:last-child {
-  margin: 16px 0 0;
+  margin: 8px 0 0;
   color: var(--muted);
-  font-size: 17px;
+  font-size: 15px;
 }
 .panel,
 .result-card {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 18px;
-  padding: 24px;
+  padding: 20px;
   margin: 0 0 18px;
   box-shadow: 0 8px 30px #26392b08;
 }
@@ -118,7 +118,7 @@ a:focus-visible {
   letter-spacing: -0.035em;
 }
 .panel-heading .eyebrow {
-  margin-bottom: 7px;
+  margin-bottom: 4px;
 }
 .quiet-button {
   border: 0;
@@ -134,13 +134,13 @@ a:focus-visible {
   color: var(--ink);
 }
 .notice {
-  margin: 15px 0;
-  padding: 12px 14px;
+  margin: 11px 0;
+  padding: 9px 12px;
   border-radius: 9px;
   background: #f0f3eb;
   color: #586b61;
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.4;
 }
 .message-list {
   display: grid;
@@ -180,7 +180,7 @@ a:focus-visible {
 textarea {
   width: 100%;
   resize: vertical;
-  min-height: 94px;
+  min-height: 76px;
   border: 1px solid #d5ded5;
   border-radius: 9px;
   background: #fff;
@@ -263,6 +263,15 @@ textarea::placeholder {
   color: #4b6157;
   line-height: 1.62;
   font-size: 14px;
+}
+.self-check {
+  margin: 8px 0 14px;
+  padding-left: 21px;
+  color: #36483f;
+  line-height: 1.55;
+}
+.self-check li + li {
+  margin-top: 5px;
 }
 .evidence {
   padding: 15px 17px;
@@ -369,14 +378,14 @@ a {
     padding: 18px 14px 42px;
   }
   .hero {
-    padding: 38px 0 25px;
+    padding: 20px 0 14px;
   }
   .hero h1 {
-    font-size: clamp(39px, 12vw, 56px);
+    font-size: clamp(36px, 10vw, 44px);
   }
   .panel,
   .result-card {
-    padding: 18px;
+    padding: 15px;
     border-radius: 14px;
   }
   .panel h2,
