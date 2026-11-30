@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "kind": "planning_inventory_not_a_run_authorization",
+  "appSha": "477c9ade135b7779020ab2a9c25a1d922da1b7d4",
+  "liveRunsPerformed": 0,
+  "sources": [
+    {
+      "id": "scambench",
+      "kind": "corpus",
+      "targetSlice": "employment_messages",
+      "initialReview": "permission_and_relabel",
+      "reference": "https://huggingface.co/datasets/Shouninger/ScamBench",
+      "sourceRevision": null,
+      "artifactSha256": null,
+      "allowedLocal": false,
+      "allowedCloud": false,
+      "allowedRedistribution": false
+    },
+    {
+      "id": "icfd31k",
+      "kind": "corpus",
+      "targetSlice": "synthetic_english_turns",
+      "initialReview": "permission_and_relabel",
+      "reference": "https://huggingface.co/datasets/rishia2220/icfd-31k",
+      "sourceRevision": null,
+      "artifactSha256": null,
+      "allowedLocal": false,
+      "allowedCloud": false,
+      "allowedRedistribution": false
+    },
+    {
+      "id": "emscad",
+      "kind": "corpus",
+      "targetSlice": "job_ad",
+      "initialReview": "provenance_and_relabel",
+      "reference": "https://www.mdpi.com/1999-5903/9/1/6",
+      "sourceRevision": null,
+      "artifactSha256": null,
+      "allowedLocal": false,
+      "allowedCloud": false,
+      "allowedRedistribution": false
+    },
+    {
+      "id": "prescam",
+      "kind": "corpus",
+      "targetSlice": "reconstructed_prefix",
+      "initialReview": "release_access_unverified",
+      "reference": "https://arxiv.org/html/2605.12243v1",
+      "sourceRevision": null,
+      "artifactSha256": null,
+      "allowedLocal": false,
+      "allowedCloud": false,
+      "allowedRedistribution": false
+    },
+    {
+      "id": "psyscam",
+      "kind": "corpus",
+      "targetSlice": "report_or_direct_quote",
+      "initialReview": "D2_review_full_by_request",
+      "reference": "https://github.com/KiteFlyKid/PsyScam",
+      "sourceRevision": null,
+      "artifactSha256": null,
+      "allowedLocal": false,
+      "allowedCloud": false,
+      "allowedRedistribution": false
+    },
+    {
+      "id": "fraudrecon",
+      "kind": "corpus",
+      "targetSlice": "language_boundary_zh",
+      "initialReview": "gated_not_english",
+      "reference": "https://huggingface.co/datasets/jensenlx/FraudRecon",
+      "sourceRevision": null,
+      "artifactSha256": null,
+      "allowedLocal": false,
+      "allowedCloud": false,
+      "allowedRedistribution": false
+    },
+    {
+      "id": "bbb",
+      "kind": "case_archive",
+      "targetSlice": "report_or_direct_quote",
+      "initialReview": "aggregation_requires_permission",
+      "reference": "https://www.bbb.org/terms-of-use",
+      "sourceRevision": null,
+      "artifactSha256": null,
+      "allowedLocal": false,
+      "allowedCloud": false,
+      "allowedRedistribution": false
+    },
+    {
+      "id": "enron_intent",
+      "kind": "corpus",
+      "targetSlice": "business_email",
+      "initialReview": "provenance_and_relabel",
+      "reference": "https://github.com/Charlie9/enron_intent_dataset_verified",
+      "sourceRevision": null,
+      "artifactSha256": null,
+      "allowedLocal": false,
+      "allowedCloud": false,
+      "allowedRedistribution": false
+    },
+    {
+      "id": "scone_nli",
+      "kind": "linguistic_benchmark",
+      "targetSlice": "model_nli",
+      "initialReview": "native_task_only",
+      "reference": "https://github.com/selenashe/ScoNe",
+      "sourceRevision": null,
+      "artifactSha256": null,
+      "allowedLocal": false,
+      "allowedCloud": false,
+      "allowedRedistribution": false
+    },
+    {
+      "id": "nan_nli",
+      "kind": "linguistic_benchmark",
+      "targetSlice": "model_nli",
+      "initialReview": "release_and_terms_to_verify",
+      "reference": "https://aclanthology.org/2022.aacl-main.65/",
+      "sourceRevision": null,
+      "artifactSha256": null,
+      "allowedLocal": false,
+      "allowedCloud": false,
+      "allowedRedistribution": false
+    },
+    {
+      "id": "checklist",
+      "kind": "method",
+      "targetSlice": "authored_contrasts",
+      "initialReview": "author_original_cases",
+      "reference": "https://github.com/marcotcr/checklist",
+      "sourceRevision": null,
+      "artifactSha256": null,
+      "allowedLocal": false,
+      "allowedCloud": false,
+      "allowedRedistribution": false
+    },
+    {
+      "id": "ms_contagious_interview",
+      "kind": "threat_report",
+      "targetSlice": "report_inspired_synthetic",
+      "initialReview": "author_original_cases",
+      "reference": "https://www.microsoft.com/en-us/security/blog/2026/03/11/contagious-interview-malware-delivered-through-fake-developer-job-interviews/",
+      "sourceRevision": null,
+      "artifactSha256": null,
+      "allowedLocal": false,
+      "allowedCloud": false,
+      "allowedRedistribution": false
+    }
+  ]
+}
