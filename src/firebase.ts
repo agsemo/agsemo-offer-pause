@@ -92,7 +92,9 @@ export async function runModel(
     throw new Error("Invalid conversation length.");
   }
   const ai = configuration();
+  const englishText = [{ type: "text" as const, languages: ["en"] }];
   const onDeviceParams = {
+    createOptions: { expectedInputs: englishText, expectedOutputs: englishText },
     promptOptions: { responseConstraint: responseSchema },
   };
   const model =

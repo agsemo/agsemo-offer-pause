@@ -1,1 +1,25 @@
-{"name":"offer-pause","private":true,"version":"0.1.0","type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"tsc --noEmit && vite build","test":"vitest run src","test:e2e":"playwright test"},"dependencies":{"firebase":"^12.5.0","zod":"^4.1.12"},"devDependencies":{"@playwright/test":"^1.56.1","typescript":"~5.9.3","vite":"^7.2.2","vitest":"^4.0.8"}}
+{
+  "name": "offer-pause",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run src",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "firebase": "12.19.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2",
+    "vitest": "^4.0.8"
+  },
+  "overrides": {
+    "@firebase/app": "0.16.2"
+  }
+}
