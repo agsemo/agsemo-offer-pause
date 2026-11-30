@@ -28,3 +28,7 @@ npx firebase-tools deploy --only hosting --project YOUR_PROJECT_ID
 The build produces static files in dist. Set configuration before building. Sign in to Firebase CLI with deployment access to the project. Test the public example on a device without Nano and a fresh private message on a compatible desktop Chrome. Browser tests exercise controlled responses and error handling. A live result is required to verify each actual inference source.
 
 MIT licensed. See LICENSE.
+
+### Measured behavior
+
+On November 30, 2026, Chrome 158 on Linux completed 24 synthetic hiring conversations through the private Firebase AI Logic path. Every accepted response reported ON_DEVICE with external page requests blocked. In this v3Nano development run the extracted action sets matched the reference in 20/24 cases and the displayed disposition in 18/24. A lexical baseline matched the action sets in 19/24. The model missed two requests to pay and one request for an ID, and flagged one extra local-execution request. These are development results on one computer. No independent holdout or user study has been completed.
