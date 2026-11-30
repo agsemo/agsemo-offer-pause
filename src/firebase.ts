@@ -24,6 +24,7 @@ const responseSchema = {
     },
     findings: {
       type: "array",
+      maxItems: 3,
       items: {
         type: "object",
         properties: {
@@ -56,6 +57,12 @@ const prompt = (messages: Message[]) =>
     "Distinguish a request from a question, refusal, quoted example, employer-paid expense, or withdrawn instruction. Browser-only review does not require local execution.",
     "Return understood when meaning is clear, unclear when actor, action, payment or channel needs clarification, unsupported_language for non-English or mixed language.",
     "For each supported action give one exact unambiguous substring from the requesting message and its id. At most one finding per action. Preserve valid findings if another request is unclear. Never give advice.",
+    "Default to an empty findings array. Mentioning money, software or ID is not a request. Who pays whom? Where does the code run? Through which channel would the document be shared?",
+    'Example: Them says "Accounting has already settled the invoice. Do not send funds." Output: {"scope":"understood","findings":[]}',
+    'Example: Them says "Open the online editor to read the diff; no setup is required." Output: {"scope":"understood","findings":[]}',
+    'Example: Them says "Complete the onboarding step." Output: {"scope":"unclear","findings":[]}',
+    'Example: Them (id t1) says "Wire the reservation deposit before orientation." Output: {"scope":"understood","findings":[{"messageId":"t1","action":"ADVANCE_PAYMENT","quote":"Wire the reservation deposit"}]}',
+    "Classify only the following conversation. Check any proposed finding against the surrounding sentence. If they say not to do it, omit it.",
     JSON.stringify(messages),
   ].join("\n");
 
@@ -93,9 +100,11 @@ export async function runModel(
   }
   const ai = configuration();
   const englishText = [{ type: "text" as const, languages: ["en"] }];
+  const timeout = AbortSignal.timeout(180_000);
+  const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
   const onDeviceParams = {
-    createOptions: { expectedInputs: englishText, expectedOutputs: englishText },
-    promptOptions: { responseConstraint: responseSchema },
+    createOptions: { expectedInputs: englishText, expectedOutputs: englishText, signal },
+    promptOptions: { responseConstraint: responseSchema, signal },
   };
   const model =
     mode === "private"
@@ -146,10 +155,10 @@ export async function runModel(
       /* The approved path permits SDK cloud fallback when local initialization fails. */
     }
   }
-  options.signal?.throwIfAborted();
+  signal.throwIfAborted();
   options.onStatus?.("Reading the requested action…");
-  const result = await model.generateContent(prompt(validMessages));
-  options.signal?.throwIfAborted();
+  const result = await model.generateContent(prompt(validMessages), {signal});
+  signal.throwIfAborted();
   const nativeSource = result.response.inferenceSource;
   const source =
     nativeSource === InferenceSource.ON_DEVICE

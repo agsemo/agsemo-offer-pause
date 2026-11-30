@@ -432,3 +432,7 @@ a {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.hero h1 {
+  text-wrap: balance;
+}

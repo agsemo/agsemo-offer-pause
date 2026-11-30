@@ -14,12 +14,13 @@ test('private message is not sent to network, URL, storage, or console on local 
   await page.addInitScript(() => {
     const writes: string[] = [];
     (window as Window & { __storageWrites?: string[] }).__storageWrites = writes;
-    for (const storage of [window.localStorage, window.sessionStorage]) {
-      const setItem = storage.setItem.bind(storage);
-      storage.setItem = (key: string, value: string) => { writes.push(`${key}=${value}`); setItem(key, value); };
-    }
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key, value) {
+      writes.push(key + '=' + value);
+      return setItem.call(this, key, value);
+    };
+
   });
-  await page.route('**/src/local-analysis.ts*', route => route.continue());
   await page.goto('/');
   await page.locator('[data-message]').fill(`Please review ${marker}`);
   await page.locator('#check').click();
@@ -43,7 +44,8 @@ test('typing preserves focus and edit removes old result', async ({ page }) => {
   await expect(editor).toBeFocused();
   await page.locator('#check').click();
   await expect(page.getByRole('status')).toContainText('Preparing analysis');
-  await expect(page.getByText('ID_IN_CHAT')).toHaveCount(0);
+  await expect(page.locator('.evidence mark')).toHaveText('send a photo of your passport');
+  await expect(page.locator('.evidence')).toHaveText('Please send a photo of your passport by replying to this email.');
   await expect(page.locator('.result-card')).toBeVisible();
   await editor.fill('A new neutral message.');
   await expect(page.locator('.result-card')).toHaveCount(0);
@@ -79,4 +81,30 @@ test('retelling requires exact-text preview consent and edit clears consent', as
   await page.locator('#retelling').fill('Edited after approval');
   await expect(page.locator('#retell-run')).toBeDisabled();
   expect(requests.join('\n')).not.toContain(marker);
+});
+
+test('approved submission excludes original messages and consumes permission', async ({page}) => {
+  const submitted: string[] = [];
+  await page.route('**/src/firebase.ts*', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: `export async function runModel(messages,mode) {
+      await fetch('/observed-approved', {method:'POST',body:JSON.stringify({messages,mode})});
+      return {source:'IN_CLOUD',result:{scope:'understood',findings:[]}};
+    }`,
+  }));
+  await page.route('**/observed-approved', route => {
+    submitted.push(route.request().postData() ?? '');
+    return route.fulfill({status:200,body:''});
+  });
+  await page.goto('/');
+  await page.locator('[data-message]').fill('Private original marker');
+  const summary = 'Only this retelling can be processed.';
+  await page.locator('#retelling').fill(summary);
+  await page.locator('#retell-consent').check();
+  await page.locator('#retell-run').click();
+  await expect(page.locator('.source-label')).toContainText('IN_CLOUD');
+  expect(submitted).toHaveLength(1);
+  expect(JSON.parse(submitted[0])).toEqual({mode:'approved',messages:[{id:'m1',role:'them',text:summary}]});
+  await expect(page.locator('#retell-run')).toBeDisabled();
+  await expect(page.locator('[data-message]')).toHaveValue('Private original marker');
 });

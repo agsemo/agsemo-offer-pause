@@ -234,7 +234,7 @@ async function run(kind: "private" | "sample" | "retelling"): Promise<void> {
   let snapshot: ApprovedSnapshot | undefined;
   let sourceMessages: Message[] = [];
   if (kind === "private") {
-    sourceMessages = messages.filter((m) => m.text.trim());
+    sourceMessages = messages.filter((m) => m.text.trim()).map((m, index) => ({...m, id: "m" + (index + 1)}));
     if (!sourceMessages.length) {
       error = "Add a message before checking.";
       busy = false;
@@ -257,7 +257,7 @@ async function run(kind: "private" | "sample" | "retelling"): Promise<void> {
     if (!approvedConsent || !approvedText.trim() || approvedText.length > 4000)
       return;
     sourceMessages = [
-      { id: crypto.randomUUID(), role: "them", text: approvedText },
+      { id: "m1", role: "them", text: approvedText },
     ];
     snapshot = approveSnapshot(sourceMessages, ++revision);
   }
