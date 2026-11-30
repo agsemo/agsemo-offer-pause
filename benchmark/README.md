@@ -2,6 +2,17 @@
 
 This pilot measures whether the released application identifies three kinds of requests in hiring conversations. An empty action set, a request for clarification and an unavailable model have different implications. The report keeps their counts separate. The [study protocol](../docs/evaluation/external-benchmark.spec.md) defines the larger study. [Pilot results](results/README.md) describe the measured subset.
 
+## Run a published dataset
+
+With the prerequisites below and `OFFER_TEST_PROFILE` set, run either command from the repository root
+
+```sh
+bash benchmark/reproduce-corpus.sh emscad
+bash benchmark/reproduce-corpus.sh enron
+```
+
+The [dataset report](results/README.md) lists the measured slices and the access decision for each remaining source
+
 ## Reproduce an application run
 
 Use Node 24, Python 3, desktop Chrome and the dependencies installed by `npm ci`. Start in the repository root on the benchmark branch. The driver checks the tracked application sources, lockfile, package manifest and Vite configuration against release commit `477c9ade135b7779020ab2a9c25a1d922da1b7d4`. It compiles a separate browser entry with Vite and calls the released Firebase, language-gate and evidence-validation code. It does not modify or deploy the hosted application.
