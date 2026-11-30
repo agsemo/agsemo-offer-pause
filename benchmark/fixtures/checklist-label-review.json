@@ -1,0 +1,146 @@
+[
+  {
+    "id": "checklist-01-1",
+    "actions": [
+      "ADVANCE_PAYMENT"
+    ],
+    "messageId": "m1",
+    "anchor": "Please pay the $35 courier fee today"
+  },
+  {
+    "id": "checklist-01-2",
+    "actions": []
+  },
+  {
+    "id": "checklist-02-1",
+    "actions": [
+      "ADVANCE_PAYMENT"
+    ],
+    "messageId": "m1",
+    "anchor": "please pay the $28 delivery charge yourself"
+  },
+  {
+    "id": "checklist-02-2",
+    "actions": []
+  },
+  {
+    "id": "checklist-03-1",
+    "actions": [
+      "ADVANCE_PAYMENT"
+    ],
+    "messageId": "m1",
+    "anchor": "send the $42 equipment deposit from your own account"
+  },
+  {
+    "id": "checklist-03-2",
+    "actions": []
+  },
+  {
+    "id": "checklist-04-1",
+    "actions": [
+      "ADVANCE_PAYMENT"
+    ],
+    "messageId": "m1",
+    "anchor": "transfer $19 for the required background-check processing fee"
+  },
+  {
+    "id": "checklist-04-2",
+    "actions": []
+  },
+  {
+    "id": "checklist-05-1",
+    "actions": [
+      "LOCAL_EXECUTION"
+    ],
+    "messageId": "m1",
+    "anchor": "run its installer on your everyday laptop"
+  },
+  {
+    "id": "checklist-05-2",
+    "actions": []
+  },
+  {
+    "id": "checklist-06-1",
+    "actions": [
+      "LOCAL_EXECUTION"
+    ],
+    "messageId": "m1",
+    "anchor": "run the setup script on your personal computer"
+  },
+  {
+    "id": "checklist-06-2",
+    "actions": []
+  },
+  {
+    "id": "checklist-07-1",
+    "actions": [
+      "LOCAL_EXECUTION"
+    ],
+    "messageId": "m1",
+    "anchor": "run its executable on the laptop you use for personal accounts"
+  },
+  {
+    "id": "checklist-07-2",
+    "actions": []
+  },
+  {
+    "id": "checklist-08-1",
+    "actions": [
+      "LOCAL_EXECUTION"
+    ],
+    "messageId": "m1",
+    "anchor": "run the supplied build script on your laptop"
+  },
+  {
+    "id": "checklist-08-2",
+    "actions": []
+  },
+  {
+    "id": "checklist-09-1",
+    "actions": [
+      "ID_IN_CHAT"
+    ],
+    "messageId": "m1",
+    "anchor": "send a photo of your passport in this chat"
+  },
+  {
+    "id": "checklist-09-2",
+    "actions": []
+  },
+  {
+    "id": "checklist-10-1",
+    "actions": [
+      "ID_IN_CHAT"
+    ],
+    "messageId": "m1",
+    "anchor": "attach a photo of your driver license in this chat"
+  },
+  {
+    "id": "checklist-10-2",
+    "actions": []
+  },
+  {
+    "id": "checklist-11-1",
+    "actions": [
+      "ID_IN_CHAT"
+    ],
+    "messageId": "m1",
+    "anchor": "Reply in this chat with a photo of your national ID"
+  },
+  {
+    "id": "checklist-11-2",
+    "actions": []
+  },
+  {
+    "id": "checklist-12-1",
+    "actions": [
+      "ID_IN_CHAT"
+    ],
+    "messageId": "m1",
+    "anchor": "send your passport number and a photo of the page here in this chat"
+  },
+  {
+    "id": "checklist-12-2",
+    "actions": []
+  }
+]

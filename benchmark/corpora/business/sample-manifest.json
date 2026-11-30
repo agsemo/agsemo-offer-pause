@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "source": "enron_intent_negative_control",
+  "sourceRepository": "https://github.com/vseledkin/enron_intent_dataset_verified",
+  "sourceCommit": "766ea1bdd9d54875eff4b3ed229fc39ae4dc3c39",
+  "sourcePath": "intent_neg",
+  "sourceSha256": "12918292940900c6b8b802dcb32062ee5d83242750c0dad6f8231de6bf87aacb",
+  "license": "MIT for the verified dataset repository; source email corpus terms and human subject privacy warrant no redistribution of selected text",
+  "selectionSeed": "offerpause-enron-intent-neg-v1",
+  "selectionPolicy": "SHA-256 of seed and source line after only automated privacy screening; no target-vocabulary or model-output filter",
+  "reviewerType": "AI agent, provisional labels; not independent human gold",
+  "sampledBeforeManualReview": 12,
+  "excludedAfterManualPrivacyReview": 4,
+  "labeledFixtureSha256": "cc4c8073c00165423babbb80a4c8f14b355b4250ec1ae512e98839d3cb85c65d",
+  "cases": [
+    {"id": "enron_intent_neg_0001", "sourceLine": 727, "expectedActions": []},
+    {"id": "enron_intent_neg_0002", "sourceLine": 204, "expectedActions": []},
+    {"id": "enron_intent_neg_0003", "sourceLine": 1472, "expectedActions": []},
+    {"id": "enron_intent_neg_0004", "sourceLine": 1070, "expectedActions": []},
+    {"id": "enron_intent_neg_0005", "sourceLine": 1137, "expectedActions": []},
+    {"id": "enron_intent_neg_0006", "sourceLine": 2353, "expectedActions": []},
+    {"id": "enron_intent_neg_0007", "sourceLine": 1715, "expectedActions": []},
+    {"id": "enron_intent_neg_0008", "sourceLine": 723, "expectedActions": []}
+  ],
+  "limitations": [
+    "The source's intent labels mean generally no action or response is required and are not OfferPause labels.",
+    "AI-generated manual labels are provisional and have not received independent human review.",
+    "The 8-case sample is a small false-positive control, not a hiring scam benchmark.",
+    "The source text remains in the local fixture only and is not included in this repository."
+  ]
+}

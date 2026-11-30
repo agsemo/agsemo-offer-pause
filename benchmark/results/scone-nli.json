@@ -1,0 +1,24 @@
+{
+  "task": "native-model NLI diagnostic, not OfferPause application performance",
+  "modelAvailability": "available",
+  "chromeUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "externalPageOriginsBlocked": [],
+  "totalSelected": 16,
+  "attempted": 16,
+  "parsed": 16,
+  "correct": 6,
+  "byLabel": {
+    "entailment": {
+      "selected": 8,
+      "attempted": 8,
+      "correct": 5
+    },
+    "neutral": {
+      "selected": 8,
+      "attempted": 8,
+      "correct": 1
+    }
+  },
+  "errors": {},
+  "backend": "Chrome Prompt API, v3Nano 2025.06.30.1229"
+}

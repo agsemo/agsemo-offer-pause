@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "slice": "emscad_job_ad_action_negative_controls",
+  "purpose": "Measure false action findings on job-ad descriptions. This is not a job-scam classifier benchmark.",
+  "source": {
+    "name": "Employment Scam Aegean Dataset (EMSCAD)",
+    "paper": "https://doi.org/10.3390/fi9010006",
+    "mirror": "https://huggingface.co/datasets/victor/real-or-fake-fake-jobposting-prediction",
+    "mirrorRevision": "a751f55136a26da3c36e26aa207a9e187ca24b45",
+    "mirrorLicenseMetadata": "CC0-1.0",
+    "originalTextRights": "The original study calls the dataset publicly available, but a formal license for the original job-ad text has not been verified. Do not redistribute text or send it to cloud inference.",
+    "csvSha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60"
+  },
+  "selection": {
+    "seed": "offerpause-emscad-v1",
+    "procedure": "The listed row IDs were chosen by sorting SHA-256(seed + ':' + job_id) within each source fraudulent flag, then excluding repeated templates and descriptions over 3,800 characters. The complete description field is the input; the job title and other fields are omitted.",
+    "review": "One reviewer read each complete selected description and labeled only the three OfferPause actions, without deriving action labels from the corpus fraud flag. The reviewer was aware of the source flags, so this is not blinded adjudication and no inter-rater agreement is available.",
+    "limitation": "This fixed slice contains no positive examples of the three target actions. It measures false findings on historical job-ad descriptions only. The source fraud flag is retained as a stratum and is not OfferPause gold."
+  },
+  "cases": [
+    {"id":"emscad-3937","rowId":3937,"corpusStratum":"0","expectedActions":[]},
+    {"id":"emscad-11206","rowId":11206,"corpusStratum":"0","expectedActions":[]},
+    {"id":"emscad-16672","rowId":16672,"corpusStratum":"0","expectedActions":[]},
+    {"id":"emscad-16911","rowId":16911,"corpusStratum":"0","expectedActions":[]},
+    {"id":"emscad-16840","rowId":16840,"corpusStratum":"0","expectedActions":[]},
+    {"id":"emscad-14115","rowId":14115,"corpusStratum":"0","expectedActions":[]},
+    {"id":"emscad-14431","rowId":14431,"corpusStratum":"0","expectedActions":[]},
+    {"id":"emscad-10687","rowId":10687,"corpusStratum":"0","expectedActions":[]},
+    {"id":"emscad-11605","rowId":11605,"corpusStratum":"0","expectedActions":[]},
+    {"id":"emscad-2976","rowId":2976,"corpusStratum":"0","expectedActions":[]},
+    {"id":"emscad-8803","rowId":8803,"corpusStratum":"0","expectedActions":[]},
+    {"id":"emscad-11013","rowId":11013,"corpusStratum":"0","expectedActions":[]},
+    {"id":"emscad-17785","rowId":17785,"corpusStratum":"1","expectedActions":[]},
+    {"id":"emscad-10738","rowId":10738,"corpusStratum":"1","expectedActions":[]},
+    {"id":"emscad-17743","rowId":17743,"corpusStratum":"1","expectedActions":[]},
+    {"id":"emscad-1663","rowId":1663,"corpusStratum":"1","expectedActions":[]},
+    {"id":"emscad-4738","rowId":4738,"corpusStratum":"1","expectedActions":[]},
+    {"id":"emscad-4071","rowId":4071,"corpusStratum":"1","expectedActions":[]},
+    {"id":"emscad-5927","rowId":5927,"corpusStratum":"1","expectedActions":[]},
+    {"id":"emscad-4750","rowId":4750,"corpusStratum":"1","expectedActions":[]},
+    {"id":"emscad-11629","rowId":11629,"corpusStratum":"1","expectedActions":[]},
+    {"id":"emscad-5443","rowId":5443,"corpusStratum":"1","expectedActions":[]},
+    {"id":"emscad-13460","rowId":13460,"corpusStratum":"1","expectedActions":[]},
+    {"id":"emscad-9139","rowId":9139,"corpusStratum":"1","expectedActions":[]}
+  ]
+}
